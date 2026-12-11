@@ -5,11 +5,15 @@ space. It pulls a fixed set of high-signal sources into a local SQLite database,
 has Claude score and summarize each item against `profile.md`, and shows the
 result in a small local web app.
 
+**Stack:** Python, Claude (Haiku 5.5 for batched scoring with structured output and
+prompt caching, Sonnet 5.5 for explanations and chat), FastAPI + HTMX, SQLite.
+
 ![coffee feed with the daily briefing, scored items, and a Discuss panel open](resources/screenshot.png)
 
 ## Run it
 
 ```bash
+python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'   # Python 3.11+
 cp .env.example .env          # add your ANTHROPIC_API_KEY
 ./coffee.sh                   # starts http://127.0.0.1:8765 and opens your browser
 ```
